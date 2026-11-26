@@ -1,0 +1,816 @@
+[
+  {
+    "prompt": "What were the daily maximum temperature in °C, minimum temperature in °C, and total precipitation in mm at New York JFK International Airport on 2021-09-01?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "max_temperature_c": {
+          "type": "number"
+        },
+        "min_temperature_c": {
+          "type": "number"
+        },
+        "precipitation_mm": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "max_temperature_c",
+        "min_temperature_c",
+        "precipitation_mm"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "max_temperature_c": 25.0,
+      "min_temperature_c": 20.6,
+      "precipitation_mm": 19.7
+    }
+  },
+  {
+    "prompt": "List the five dates with the highest reported daily maximum temperatures at Phoenix Sky Harbor International Airport in July 2023. Return the date and temperature in °C for each, ordered by temperature descending and then date ascending.",
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "max_temperature_c": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "max_temperature_c"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "expected": [
+      {
+        "date": "2023-07-20",
+        "max_temperature_c": 48.3
+      },
+      {
+        "date": "2023-07-18",
+        "max_temperature_c": 47.8
+      },
+      {
+        "date": "2023-07-19",
+        "max_temperature_c": 47.8
+      },
+      {
+        "date": "2023-07-15",
+        "max_temperature_c": 47.2
+      },
+      {
+        "date": "2023-07-16",
+        "max_temperature_c": 47.2
+      }
+    ]
+  },
+  {
+    "prompt": "How many days in calendar year 2023 at the Sky Harbor airport weather station serving Phoenix, Arizona had a reported daily maximum temperature of at least 43 °C and a reported daily minimum temperature of at least 30 °C? Count only days with both measurements present.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "count": 46
+    }
+  },
+  {
+    "prompt": "For each month from October through December 2022 at the weather station closest to 47.445° N, 122.314° W, how many daily rows had a reported total precipitation of at least 1 mm? Return the three counts in calendar order.",
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "month",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "expected": [
+      {
+        "month": "2022-10",
+        "count": 7
+      },
+      {
+        "month": "2022-11",
+        "count": 11
+      },
+      {
+        "month": "2022-12",
+        "count": 18
+      }
+    ]
+  },
+  {
+    "prompt": "Find the three largest reported daily precipitation totals at New Orleans Louis Armstrong International Airport from 2021-08-25 through 2021-09-05 inclusive. Return the date and total in mm for each, ordered by total descending and then date ascending.",
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "precipitation_mm": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "precipitation_mm"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "expected": [
+      {
+        "date": "2021-08-30",
+        "precipitation_mm": 62.0
+      },
+      {
+        "date": "2021-08-29",
+        "precipitation_mm": 58.3
+      },
+      {
+        "date": "2021-08-26",
+        "precipitation_mm": 11.6
+      }
+    ]
+  },
+  {
+    "prompt": "Which day in January 2000 had the greatest reported snow depth at Boston Logan International Airport? Return the depth in mm and every date tied for that depth in ascending order.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "snow_depth_mm": {
+          "type": "number"
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "required": [
+        "snow_depth_mm",
+        "dates"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "snow_depth_mm": 100.0,
+      "dates": [
+        "2000-01-15",
+        "2000-01-25"
+      ]
+    }
+  },
+  {
+    "prompt": "Count the September 2023 daily rows at San Francisco International Airport that have both a fog flag set and reported mean visibility below 8 km. Return the count and the dates in ascending order.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "required": [
+        "count",
+        "dates"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "count": 0,
+      "dates": []
+    }
+  },
+  {
+    "prompt": "Compare Chicago O’Hare and Denver International for the same dates in January 2024. Among dates when both stations reported a daily minimum temperature, how many days was Chicago colder, how many was Denver colder, and how many were tied?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "chicago_colder": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denver_colder": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tied": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "chicago_colder",
+        "denver_colder",
+        "tied"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "chicago_colder": 8,
+      "denver_colder": 23,
+      "tied": 0
+    }
+  },
+  {
+    "prompt": "What was the largest daily temperature range at Denver International Airport in 2022? Compute each range as the reported maximum minus the reported minimum for that date, skipping days missing either value. Return the date and range in °C to one decimal place, with the earliest date breaking ties.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "temperature_range_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "date",
+        "temperature_range_c"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "date": "2022-05-20",
+      "temperature_range_c": 28.8
+    }
+  },
+  {
+    "prompt": "Report the June 2024 mean of the reported daily mean wind speeds for Boston Logan, New York JFK, and Chicago O’Hare. Weight each included date equally, exclude missing values, and give the number of included dates and the mean in m/s to two decimal places for each station.",
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "station": {
+            "type": "string"
+          },
+          "included_dates": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mean_wind_speed_m_s": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "station",
+          "included_dates",
+          "mean_wind_speed_m_s"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "expected": [
+      {
+        "station": "Boston Logan",
+        "included_dates": 30,
+        "mean_wind_speed_m_s": 4.66
+      },
+      {
+        "station": "New York JFK",
+        "included_dates": 30,
+        "mean_wind_speed_m_s": 4.87
+      },
+      {
+        "station": "Chicago O’Hare",
+        "included_dates": 30,
+        "mean_wind_speed_m_s": 4.40
+      }
+    ]
+  },
+  {
+    "prompt": "Give the earliest date and peak wind gust in m/s for the largest reported daily maximum wind gust at New Orleans Louis Armstrong International Airport in August 2021. How many daily rows that month had a missing maximum wind gust?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "max_wind_gust_m_s": {
+          "type": "number"
+        },
+        "missing_gust_rows": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "date",
+        "max_wind_gust_m_s",
+        "missing_gust_rows"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "date": "2021-08-30",
+      "max_wind_gust_m_s": 40.2,
+      "missing_gust_rows": 14
+    }
+  },
+  {
+    "prompt": "Find the longest run of consecutive calendar days at the weather station closest to 33.938° N, 118.387° W during June through August 2024 on which reported total precipitation was exactly 0 mm. Treat absent dates, missing totals, and precipitation flags H and I as breaks. Return the start date, end date, and length, breaking ties by earliest start date.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "length_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start_date",
+        "end_date",
+        "length_days"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "start_date": "2024-06-01",
+      "end_date": "2024-08-31",
+      "length_days": 92
+    }
+  },
+  {
+    "prompt": "At Chicago O’Hare International Airport, how many dates in 2023 had a thunder flag, how many had a hail flag, and how many had both flags on the same date? Count flags from the daily rows.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "thunder": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "both": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "thunder",
+        "hail",
+        "both"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "thunder": 37,
+      "hail": 8,
+      "both": 3
+    }
+  },
+  {
+    "prompt": "Return the December 2024 breakdown of recorded daily precipitation statuses at Seattle–Tacoma International Airport. Count daily rows with missing totals, positive totals, zero totals flagged H or I, and all other zero totals. Apply the categories in that order, and give the total number of daily rows as well.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "missing_totals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positive_totals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "zero_totals_flagged_h_or_i": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other_zero_totals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_daily_rows": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "missing_totals",
+        "positive_totals",
+        "zero_totals_flagged_h_or_i",
+        "other_zero_totals",
+        "total_daily_rows"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "missing_totals": 0,
+      "positive_totals": 19,
+      "zero_totals_flagged_h_or_i": 0,
+      "other_zero_totals": 12,
+      "total_daily_rows": 31
+    }
+  },
+  {
+    "prompt": "Which year among 2000, 2010, 2020, and 2025 had the most August days with a reported daily maximum temperature of at least 35 °C at Phoenix Sky Harbor International Airport? Give the qualifying count and the number of days with a reported maximum for each year, and list all years tied for the highest count.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer"
+              },
+              "qualifying_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "days_with_reported_maximum": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "year",
+              "qualifying_days",
+              "days_with_reported_maximum"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "winning_years": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "years",
+        "winning_years"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "years": [
+        {
+          "year": 2000,
+          "qualifying_days": 27,
+          "days_with_reported_maximum": 31
+        },
+        {
+          "year": 2010,
+          "qualifying_days": 29,
+          "days_with_reported_maximum": 31
+        },
+        {
+          "year": 2020,
+          "qualifying_days": 31,
+          "days_with_reported_maximum": 31
+        },
+        {
+          "year": 2025,
+          "qualifying_days": 29,
+          "days_with_reported_maximum": 29
+        }
+      ],
+      "winning_years": [
+        2020
+      ]
+    }
+  },
+  {
+    "prompt": "Find the date in February 2024 when Boston Logan International Airport had its lowest reported daily mean sea-level pressure. Return that date, the pressure in hPa, and the number of observations used for that daily pressure mean. Break ties by earliest date.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "sea_level_pressure_hpa": {
+          "type": "number"
+        },
+        "observation_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "date",
+        "sea_level_pressure_hpa",
+        "observation_count"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "date": "2024-02-24",
+      "sea_level_pressure_hpa": 1000.7,
+      "observation_count": 24
+    }
+  },
+  {
+    "prompt": "Compare January 2000 at Seattle–Tacoma, San Francisco International, and Los Angeles International. Sum the reported daily precipitation totals, skipping missing totals, and rank the stations by sum descending with ties ordered by the order the stations are listed here. Return each station's sum in mm to one decimal place and the number of dates included.",
+    "schema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "station": {
+            "type": "string"
+          },
+          "precipitation_mm": {
+            "type": "number"
+          },
+          "included_dates": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "station",
+          "precipitation_mm",
+          "included_dates"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "expected": [
+      {
+        "station": "San Francisco International",
+        "precipitation_mm": 124.8,
+        "included_dates": 31
+      },
+      {
+        "station": "Seattle–Tacoma",
+        "precipitation_mm": 78.4,
+        "included_dates": 31
+      },
+      {
+        "station": "Los Angeles International",
+        "precipitation_mm": 19.0,
+        "included_dates": 31
+      }
+    ]
+  },
+  {
+    "prompt": "Compare December 2000 through February 2001 with December 2001 through February 2002 at Denver International Airport. For each period, count the days for which the reported daily maximum temperature stayed at or below 0 °C and give the number of dates with a reported maximum. Which period had more qualifying days, or were they tied?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "end_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "qualifying_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "days_with_reported_maximum": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "start_date",
+              "end_date",
+              "qualifying_days",
+              "days_with_reported_maximum"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "2000-12",
+            "2001-12",
+            "tied"
+          ]
+        }
+      },
+      "required": [
+        "periods",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "periods": [
+        {
+          "start_date": "2000-12-01",
+          "end_date": "2001-02-28",
+          "qualifying_days": 14,
+          "days_with_reported_maximum": 90
+        },
+        {
+          "start_date": "2001-12-01",
+          "end_date": "2002-02-28",
+          "qualifying_days": 14,
+          "days_with_reported_maximum": 90
+        }
+      ],
+      "result": "tied"
+    }
+  },
+  {
+    "prompt": "How many of the 366 calendar dates in 2020 had a reported daily mean temperature at both San Francisco International Airport and Los Angeles International Airport? Among those paired dates, on which date was the difference in daily mean temperature (San Francisco minus Los Angeles) greatest? Return the count, date, both temperatures and the difference (San Francisco minus Los Angeles) in °C to one decimal place. Break ties by earliest date.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "paired_dates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "san_francisco_mean_temperature_c": {
+          "type": "number"
+        },
+        "los_angeles_mean_temperature_c": {
+          "type": "number"
+        },
+        "difference_c": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "paired_dates",
+        "date",
+        "san_francisco_mean_temperature_c",
+        "los_angeles_mean_temperature_c",
+        "difference_c"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "paired_dates": 366,
+      "date": "2020-09-28",
+      "san_francisco_mean_temperature_c": 26.4,
+      "los_angeles_mean_temperature_c": 20.6,
+      "difference_c": 5.8
+    }
+  },
+  {
+    "prompt": "Among 2019 through 2025, which year had the greatest reported daily precipitation total on a September date at New York JFK International Airport? For each year, give the September peak in mm and its earliest date. Name all years tied for the greatest peak.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "precipitation_mm": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "year",
+              "date",
+              "precipitation_mm"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 7,
+          "maxItems": 7
+        },
+        "winning_years": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "years",
+        "winning_years"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "years": [
+        {
+          "year": 2019,
+          "date": "2019-09-02",
+          "precipitation_mm": 16.3
+        },
+        {
+          "year": 2020,
+          "date": "2020-09-30",
+          "precipitation_mm": 13.8
+        },
+        {
+          "year": 2021,
+          "date": "2021-09-02",
+          "precipitation_mm": 50.8
+        },
+        {
+          "year": 2022,
+          "date": "2022-09-06",
+          "precipitation_mm": 21.9
+        },
+        {
+          "year": 2023,
+          "date": "2023-09-29",
+          "precipitation_mm": 219.7
+        },
+        {
+          "year": 2024,
+          "date": "2024-09-29",
+          "precipitation_mm": 13.1
+        },
+        {
+          "year": 2025,
+          "date": "2025-09-25",
+          "precipitation_mm": 33.4
+        }
+      ],
+      "winning_years": [
+        2023
+      ]
+    }
+  }
+]
