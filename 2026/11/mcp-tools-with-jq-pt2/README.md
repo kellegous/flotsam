@@ -22,7 +22,9 @@ bin/agentctl run --model openai: --tool-strategy jq-param \
   'What was the highest daily maximum temperature at Phoenix Sky Harbor International Airport in July 2023?'
 ```
 
-The agent downloads and caches data as needed in `data/`. To preload the NOAA station list and daily summaries for a particular year, run `bin/agentctl download 2023`. Use `--data-dir` to select a different cache directory.
+The agent downloads large NOAA SSOD v2 daily summary archives as needed and caches them in `data/`. To download the NOAA station list and all supported years of daily summaries up front, run `bin/agentctl download`. A full download puts about 3.4 GB of data in `data/`.
+
+To preload a single year, run `bin/agentctl download 2023`. Use `--data-dir` to select a different cache directory.
 
 ## Compare the strategies
 
