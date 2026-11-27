@@ -2,7 +2,6 @@ package mcp
 
 import (
 	"context"
-	"fmt"
 	"net"
 	"net/http"
 	"net/url"
@@ -21,10 +20,9 @@ func (s *Server) Close() error {
 }
 
 func (s *Server) URL() *url.URL {
-	addr := s.listener.Addr().(*net.TCPAddr)
 	return &url.URL{
 		Scheme: "http",
-		Host:   fmt.Sprintf("localhost:%d", addr.Port),
+		Host:   s.listener.Addr().String(),
 	}
 }
 
@@ -48,7 +46,7 @@ func (s *Server) NewMCP(
 }
 
 func NewServer() (*Server, error) {
-	l, err := net.Listen("tcp", ":0")
+	l, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		return nil, poop.Chain(err)
 	}

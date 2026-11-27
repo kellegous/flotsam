@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/fullstorydev/go/errgroup"
 	"github.com/kellegous/glue/fn"
@@ -74,9 +75,30 @@ func ReadConfig(cfgFile string) (_ *Config, err error) {
 }
 
 type Model struct {
-	Provider string            `yaml:"provider"`
-	Name     string            `yaml:"name"`
-	Config   map[string]string `yaml:"config"`
+	Provider string       `yaml:"provider"`
+	Name     string       `yaml:"name"`
+	Config   ConfigValues `yaml:"config"`
+}
+
+type ConfigValues map[string]string
+
+func (c *ConfigValues) UnmarshalYAML(unmarshal func(any) error) error {
+	m := make(map[string]string)
+	if err := unmarshal(&m); err != nil {
+		return err
+	}
+
+	for k, v := range m {
+		resolved, err := resolveValue(v)
+		if err != nil {
+			return err
+		}
+		m[k] = resolved
+	}
+
+	*c = ConfigValues(m)
+
+	return nil
 }
 
 func (m *Model) AsFlag() string {
@@ -187,4 +209,41 @@ func run(ctx context.Context, flags *Flags, src string) error {
 	}
 
 	return poop.Chain(g.Wait())
+}
+
+func resolveValue(expr string) (string, error) {
+	// $(...) shell expansion
+	if strings.HasPrefix(expr, "$(") && strings.HasSuffix(expr, ")") {
+		sh := strings.TrimSpace(strings.TrimPrefix(strings.TrimSuffix(expr, ")"), "$("))
+		if sh == "" {
+			return "", poop.New("empty $(...) command")
+		}
+
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+
+		cmd := exec.CommandContext(ctx, "sh", "-c", sh)
+		out, err := cmd.Output()
+		if err != nil {
+			return "", poop.Newf("$(...) command failed: %v", err)
+		}
+
+		return strings.TrimSpace(string(out)), nil
+	}
+
+	// ${ENV} environment variable expansion
+	if strings.HasPrefix(expr, "${") && strings.HasSuffix(expr, "}") {
+		env := strings.TrimSpace(strings.TrimPrefix(strings.TrimSuffix(expr, "}"), "${"))
+		if env == "" {
+			return "", poop.New("empty ${ENV} expression")
+		}
+
+		return os.Getenv(env), nil
+	}
+
+	if expr != "" {
+		return expr, nil
+	}
+
+	return "", poop.New("empty API key expression")
 }
